@@ -22,3 +22,9 @@ O bot usa long polling e permanece em execução até o processo ser encerrado.
 ```powershell
 python -m pytest -v
 ```
+
+## Classificador Gemini
+
+Para usar o serviço de classificação, configure `GEMINI_API_KEY` no `.env`.
+`GEMINI_MODEL` é opcional e, quando omitido, usa `gemini-3.1-flash-lite`.
+O classificador é independente dos handlers atuais do Telegram.

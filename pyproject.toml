@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cademi"
+version = "0.1.0"
+description = "Assistente de pesquisa cientifica no Telegram"
+requires-python = ">=3.12"
+dependencies = [
+    "python-dotenv>=1.0,<2.0",
+    "python-telegram-bot>=22,<23",
+    "langchain-core>=1.8.5,<2",
+    "langchain-google-genai>=4.5,<5",
+    "pydantic>=2.7,<3",
+]
+
+[project.scripts]
+cademi = "cademi.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+

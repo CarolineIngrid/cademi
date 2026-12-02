@@ -154,6 +154,6 @@ def test_model_failure_raises_classification_error(monkeypatch) -> None:
     structured_model.invoke.side_effect = RuntimeError("model failure")
 
     with pytest.raises(
-        IntentClassificationError, match="classificar a mensagem"
+        IntentClassificationError, match="RuntimeError.*model failure"
     ):
         classifier.classify("Pesquisas científicas sobre ansiedade")

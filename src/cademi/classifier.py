@@ -1,6 +1,7 @@
 import re
 import unicodedata
 from typing import Literal
+from urllib.parse import quote
 
 from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.messages import HumanMessage, SystemMessage
@@ -68,9 +69,13 @@ class IntentClassifier:
                 ]
             )
             classification = IntentClassification.model_validate(response)
-        except Exception:
+        except Exception as exc:
+            detail = str(exc)
+            for secret in (settings.api_key, quote(settings.api_key, safe="")):
+                detail = detail.replace(secret, "[REDACTED]")
             raise IntentClassificationError(
-                "Não foi possível classificar a mensagem com o Gemini."
+                f"Não foi possível classificar com o Gemini "
+                f"({type(exc).__name__}): {detail}"
             ) from None
 
         if (

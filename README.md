@@ -11,8 +11,11 @@ python -m venv .venv
 python -m pip install -r requirements-dev.txt
 python -m pip install -e .
 Copy-Item .env.example .env
+# Configure TELEGRAM_BOT_TOKEN no arquivo .env
 cademi
 ```
+
+O bot usa long polling e permanece em execução até o processo ser encerrado.
 
 ## Validar
 

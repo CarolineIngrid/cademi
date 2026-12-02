@@ -1,8 +1,9 @@
-import os
+from types import SimpleNamespace
+from unittest.mock import Mock
 
 from cademi import __version__
 from cademi.config import load_settings
-from cademi.main import main
+from cademi import main as main_module
 
 
 def test_package_imports() -> None:
@@ -19,7 +20,10 @@ def test_settings_read_from_environment(monkeypatch) -> None:
     assert settings.openai_api_key == "test-key"
 
 
-def test_main_runs(capsys) -> None:
-    main()
+def test_main_runs(monkeypatch) -> None:
+    application = SimpleNamespace(run_polling=Mock())
+    monkeypatch.setattr(main_module, "create_application", lambda: application)
 
-    assert "Cademi iniciado." in capsys.readouterr().out
+    main_module.main()
+
+    application.run_polling.assert_called_once_with()
